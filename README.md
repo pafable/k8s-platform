@@ -79,3 +79,5 @@ task talos-create
 ```shell
 task talos-destroy
 ```
+
+### Creating RKE2 Cluster
