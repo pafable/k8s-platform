@@ -34,6 +34,7 @@ firewall-cmd --permanent \
 
 firewall-cmd --reload && firewall-cmd --list-all
 ```
+Before proceeding to step #2 make sure to configure kube-vip config.yaml in Install kube-vip's step 2.
 
 2. Install RKE2
 ```
@@ -75,7 +76,7 @@ curl -s \
 
 4. Generate DaemonSet manifest for kube-vip
 ```
-export VIP=192.168.1.100
+export VIP=<IP_ADDRESS_OF_VIP>
 export INTERFACE=ens18
 export KVVERSION=vX.Y.Z
 
@@ -83,14 +84,14 @@ export CTR=/var/lib/rancher/rke2/bin/ctr
 export CONTAINERD_SOCK=/run/k3s/containerd/containerd.sock
 ```
 ```
-sudo $CTR \
+$CTR \
   --address $CONTAINERD_SOCK \
   --namespace k8s.io \
   image pull ghcr.io/kube-vip/kube-vip:$KVVERSION
 ```
 
 ```
-sudo $CTR \
+$CTR \
   --address $CONTAINERD_SOCK \
   --namespace k8s.io \
   run --rm --net-host \
