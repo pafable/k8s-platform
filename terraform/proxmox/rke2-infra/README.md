@@ -31,9 +31,7 @@ firewall-cmd --permanent \
     --add-port=10250/tcp \
     --add-port=2379-2381/tcp \
     --add-port=30000-32767/tcp
-```
 
-```
 firewall-cmd --reload && firewall-cmd --list-all
 ```
 
@@ -55,9 +53,7 @@ cat /var/lib/rancher/rke2/server/token
 firewall-cmd --permanent \
     --add-port=10250/tcp \
     --add-port=30000-32767/tcp
-```
-
-```
+    
 firewall-cmd --reload && firewall-cmd --list-all
 ```
 
