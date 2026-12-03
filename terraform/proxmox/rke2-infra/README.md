@@ -47,6 +47,79 @@ curl -sfL https://get.rke2.io | sh - \
 cat /var/lib/rancher/rke2/server/token
 ```
 
+## Install kube-vip
+Kube-Vip docs: [https://kube-vip.io/docs/](https://kube-vip.io/docs/)
+1. Save an unused IP address for the virtual IP (VIP) of the control plane node
+
+2. Configure RKE2 with VIP
+```
+vim /etc/rancher/rke2/config.yaml
+```
+Put these in the file:
+```
+token: YOUR_CLUSTER_TOKEN
+
+tls-san:
+  - <IP_ADDRESS_OF_VIP>
+  - k8s.example.local
+```
+
+3. Install kube-vip RBAC
+```
+mkdir -p /var/lib/rancher/rke2/server/manifests/
+
+curl -s \
+  https://kube-vip.io/manifests/rbac.yaml \
+  -o /var/lib/rancher/rke2/server/manifests/kube-vip-rbac.yaml
+```
+
+4. Generate DaemonSet manifest for kube-vip
+```
+export VIP=192.168.1.100
+export INTERFACE=ens18
+export KVVERSION=vX.Y.Z
+
+export CTR=/var/lib/rancher/rke2/bin/ctr
+export CONTAINERD_SOCK=/run/k3s/containerd/containerd.sock
+```
+```
+sudo $CTR \
+  --address $CONTAINERD_SOCK \
+  --namespace k8s.io \
+  image pull ghcr.io/kube-vip/kube-vip:$KVVERSION
+```
+
+```
+sudo $CTR \
+  --address $CONTAINERD_SOCK \
+  --namespace k8s.io \
+  run --rm --net-host \
+  ghcr.io/kube-vip/kube-vip:$KVVERSION \
+  vip /kube-vip manifest daemonset \
+  --interface $INTERFACE \
+  --address $VIP \
+  --inCluster \
+  --taint \
+  --controlplane \
+  --arp \
+  --leaderElection \
+  | sudo tee /var/lib/rancher/rke2/server/manifests/kube-vip.yaml
+```
+
+5. Verify kube-vip Install
+```
+kubectl get daemonset -n kube-system
+kubectl get pods -n kube-system -o wide | grep kube-vip
+kubectl logs -n kube-system \
+  -l name=kube-vip-ds \
+  --tail=100
+```
+
+You should see the IP of your VIP assigned to your interface
+```
+ip addr show ens18
+```
+
 ## Worker Node Installation
 1. Open ports
 ```
