@@ -38,7 +38,7 @@ Before proceeding to step #2 make sure to configure kube-vip config.yaml in Inst
 
 2. Install RKE2
 ```
-curl -sfL http://street.home.pafable.com/install_rke2.sh | sh - \
+curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=server sh - \
     && systemctl enable --now rke2-server.service \
     && systemctl status rke2-server.service
 ```
@@ -66,7 +66,7 @@ tls-san:
 
 3. Install RKE2
 ```
-curl -sfL http://street.home.pafable.com/install_rke2.sh | sh - \
+curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=server sh - \
     && systemctl enable --now rke2-server.service \
     && systemctl status rke2-server.service
 ```
