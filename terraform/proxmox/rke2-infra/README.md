@@ -38,7 +38,7 @@ Before proceeding to step #2 make sure to configure kube-vip config.yaml in Inst
 
 2. Install RKE2
 ```
-curl -sfL https://get.rke2.io | sh - \
+curl -sfL http://street.home.pafable.com/install_rke2.sh | sh - \
     && systemctl enable --now rke2-server.service \
     && systemctl status rke2-server.service
 ```
@@ -46,6 +46,29 @@ curl -sfL https://get.rke2.io | sh - \
 3. Save the token for joining nodes and IP address of the control plane node
 ```
 cat /var/lib/rancher/rke2/server/token
+```
+
+## Adding Additional Control Plane Nodes
+1. Open ports by following the same procedure as in Control Plane Node Installation step #1
+
+2. Create RKE2 config.yaml file
+```
+vim /etc/rancher/rke2/config.yaml
+```
+config.yaml should look like this:
+```
+server: https://<IP_ADDRESS_OF_VIP>:9345
+token: <control-plane-token>
+tls-san:
+  - <IP_ADDRESS_OF_VIP>
+  - k8s.example.local
+```
+
+3. Install RKE2
+```
+curl -sfL http://street.home.pafable.com/install_rke2.sh | sh - \
+    && systemctl enable --now rke2-server.service \
+    && systemctl status rke2-server.service
 ```
 
 ## Install kube-vip
