@@ -1,0 +1,8 @@
+profile: "cis"
+selinux: true
+server: https://k8s-cluster-01.home.pafable.com:9345
+token: <control-plane-token>
+
+tls-san:
+  - <IP_ADDRESS_OF_VIP>
+  - k8s-cluster-01.home.pafable.com
