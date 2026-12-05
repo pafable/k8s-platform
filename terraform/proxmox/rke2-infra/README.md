@@ -22,7 +22,7 @@ File location:
     | 2381        | TCP      | Control Plane | etcd metrics port      |
     | 30000-32767 | TCP      | All Nodes     | NodePort port range    |
 
-## Control Plane Node Installation
+## First Control Plane Node Installation
 1. Open ports
 ```
 firewall-cmd --permanent \
