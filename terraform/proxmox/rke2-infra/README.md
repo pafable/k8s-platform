@@ -36,6 +36,23 @@ firewall-cmd --reload && firewall-cmd --list-all
 ```
 Before proceeding to step #2 make sure to configure kube-vip config.yaml in Install kube-vip's step 2.
 
+Create audit policy file at `/etc/rancher/rke2/audit-policy.yaml` with the following content:
+```
+apiVersion: audit.k8s.io/v1
+kind: Policy
+metadata:
+  name: rke2-audit-policy
+rules:
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: ["secrets"]
+  - level: RequestResponse
+    resources:
+      - group: ""
+        resources: ["*"]
+```
+
 2. Install RKE2
 ```
 curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=server sh -
