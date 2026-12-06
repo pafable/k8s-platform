@@ -38,12 +38,30 @@ Before proceeding to step #2 make sure to configure kube-vip config.yaml in Inst
 
 2. Install RKE2
 ```
-curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=server sh - \
-    && systemctl enable --now rke2-server.service \
+curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=server sh -
+```
+
+3. Copy rke2-cis-sysctl.conf
+```
+cp -f /usr/share/rke2/rke2-cis-sysctl.conf /etc/sysctl.d/60-rke2-cis.conf
+```
+
+Restart systemd-sysctl to apply the new sysctl settings:
+```
+systemctl restart systemd-sysctl
+```
+
+4. Create ETCD USER
+```
+useradd -r -c "etcd user" -s /sbin/nologin -M etcd -U
+chown -R etcd:etcd /var/lib/rancher/rke2/server/db/etcd
+```
+```
+systemctl enable --now rke2-server.service \
     && systemctl status rke2-server.service
 ```
 
-3. Config.yaml
+4. Config.yaml
 The config.yaml file is located at `/etc/rancher/rke2/config.yaml`. Should look like this on the first control plane node:
 ```
 profile: "cis"
@@ -58,19 +76,19 @@ tls-san:
   - k8s.example.local
 
 kube-apiserver-arg:
-  - tls-min-version=VersionTLS12
-  - tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+  - "tls-min-version=[VersionTLS12]"
+  - "tls-cipher-suites=[TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384]"
 kube-controller-manager-arg:
-  - tls-min-version=VersionTLS12
-  - tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+  - "tls-min-version=[VersionTLS12]"
+  - "tls-cipher-suites=[TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384]"
 kube-scheduler-arg:
-  - tls-min-version=VersionTLS12
-  - tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+  - "tls-min-version=[VersionTLS12]"
+  - "tls-cipher-suites=[TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384]"
 kubelet-arg:
-  - tls-min-version=VersionTLS12
-  - tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+  - "tls-min-version=[VersionTLS12]"
+  - "tls-cipher-suites=[TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384]"
 etcd-arg:
-  - cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+  - "cipher-suites=[TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384]"
 
 ```
 
