@@ -43,15 +43,44 @@ curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=ser
     && systemctl status rke2-server.service
 ```
 
-3. Save the token for joining nodes and IP address of the control plane node
+3. Config.yaml
+The config.yaml file is located at `/etc/rancher/rke2/config.yaml`. Should look like this on the first control plane node:
 ```
-cat /var/lib/rancher/rke2/server/token
+profile: "cis"
+selinux: true
+secrets-encryption: true
+secrets-encryption-provider: aescbc
+token: YOUR_CLUSTER_TOKEN
+write-kubeconfig-mode: "0600"
+
+tls-san:
+  - <IP_ADDRESS_OF_VIP>
+  - k8s.example.local
+
+kube-apiserver-arg:
+  - tls-min-version=VersionTLS12
+  - tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+kube-controller-manager-arg:
+  - tls-min-version=VersionTLS12
+  - tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+kube-scheduler-arg:
+  - tls-min-version=VersionTLS12
+  - tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+kubelet-arg:
+  - tls-min-version=VersionTLS12
+  - tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+etcd-arg:
+  - cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+
 ```
 
 ## Adding Additional Control Plane Nodes
 1. Open ports by following the same procedure as in Control Plane Node Installation step #1
 
 2. Create RKE2 config.yaml file
+```
+mkdir -p /etc/rancher/rke2/
+```
 ```
 vim /etc/rancher/rke2/config.yaml
 ```
@@ -76,6 +105,9 @@ Kube-Vip docs: [https://kube-vip.io/docs/](https://kube-vip.io/docs/)
 1. Save an unused IP address for the virtual IP (VIP) of the control plane node
 
 2. Configure RKE2 with VIP
+```
+mkdir -p /etc/rancher/rke2/
+```
 ```
 vim /etc/rancher/rke2/config.yaml
 ```
