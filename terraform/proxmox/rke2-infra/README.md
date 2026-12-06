@@ -59,6 +59,7 @@ curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=ser
 ```
 
 3. Copy rke2-cis-sysctl.conf
+You need it because protect-kernel-defaults: true, which the CIS profile turns on and the STIG requires, changes how the kubelet treats kernel settings.
 ```
 cp -f /usr/share/rke2/rke2-cis-sysctl.conf /etc/sysctl.d/60-rke2-cis.conf
 ```

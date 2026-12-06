@@ -1,6 +1,7 @@
 profile: "cis"
+protect-kernel-defaults: true
 selinux: true
-server: https://k8s-cluster-01.home.pafable.com:9345
+server: https://rke2-cluster-01.home.pafable.com:9345
 secrets-encryption: true
 secrets-encryption-provider: aescbc
 token: <control-plane-token>
@@ -8,7 +9,7 @@ write-kubeconfig-mode: "0600"
 
 tls-san:
   - <IP_ADDRESS_OF_VIP>
-  - k8s-cluster-01.home.pafable.com
+  - rke2-cluster-01.home.pafable.com
 
 kube-apiserver-arg:
   - "tls-min-version=VersionTLS12"
