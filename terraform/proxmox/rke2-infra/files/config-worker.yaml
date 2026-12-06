@@ -1,4 +1,10 @@
 profile: "cis"
 selinux: true
-server: https://k8s-cluster-01.home.pafable.com:9345
+server: https://rke2-cluster-01.home.pafable.com:9345
 token: <cluster token>
+
+kubelet-arg:
+  - "anonymous-auth=false"
+  - "authorization-mode=Webhook"
+  - "read-only-port=0"
+  - "streaming-connection-idle-timeout=5m"

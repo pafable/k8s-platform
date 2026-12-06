@@ -129,7 +129,7 @@ tls-san:
   - k8s.example.local
 ```
 
-3. Install RKE2
+3. Install RKE2 Server
 ```
 curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=server sh - \
     && systemctl enable --now rke2-server.service \
@@ -228,14 +228,36 @@ vim /etc/rancher/rke2/config.yaml
 ```
 config.yaml should look like this:
 ```
-server: https://<control-plane-ip>:9345
-token: <control-plane-token>
+profile: "cis"
+selinux: true
+server: https://rke2-cluster-01.home.pafable.com:9345
+token: <cluster token>
+
+kubelet-arg:
+  - "anonymous-auth=false"
+  - "authorization-mode=Webhook"
+  - "read-only-port=0"
+  - "streaming-connection-idle-timeout=5m"
 ```
 
-3. Install RKE2
+3. Install RKE2 Agent
 ```
-curl -sfL https://get.rke2.io \
-    | INSTALL_RKE2_TYPE="agent" sh - \
-    && systemctl enable --now rke2-agent.service \
+curl -sfL https://get.rke2.io | INSTALL_RKE2_TYPE="agent" sh -
+```
+
+4. Fix CIS profile issues with kubelet
+You need it because protect-kernel-defaults: true, which the CIS profile turns on and the STIG requires, changes how the kubelet treats kernel settings.
+```
+cp -f /usr/share/rke2/rke2-cis-sysctl.conf /etc/sysctl.d/60-rke2-cis.conf
+```
+
+Restart systemd-sysctl to apply the new sysctl settings:
+```
+systemctl restart systemd-sysctl
+```
+
+5. Enable and start RKE2 agent
+```
+systemctl enable --now rke2-agent.service \
     && systemctl status rke2-agent.service
 ```
