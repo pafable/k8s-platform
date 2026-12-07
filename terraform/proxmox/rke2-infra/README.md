@@ -34,6 +34,15 @@ firewall-cmd --permanent \
 
 firewall-cmd --reload && firewall-cmd --list-all
 ```
+
+Add the following to the firewall to allow pods and services to communicate with each other. This is required for RKE2 to work properly with firewalld.
+```
+firewall-cmd --permanent --add-port=6443/tcp #apiserver
+firewall-cmd --permanent --zone=trusted --add-source=10.42.0.0/16 #pods
+firewall-cmd --permanent --zone=trusted --add-source=10.43.0.0/16 #services
+firewall-cmd --reload
+```
+
 Before proceeding to step #2 make sure to configure kube-vip config.yaml in Install kube-vip's step 2.
 
 Create audit policy file at `/etc/rancher/rke2/audit-policy.yaml` with the following content:
