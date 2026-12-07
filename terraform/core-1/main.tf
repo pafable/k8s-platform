@@ -2,6 +2,8 @@ module "cert_manager" {
   source  = "../modules/cert-manager"
   ca_cert = sensitive(data.aws_ssm_parameter.ca_cert.value)
   ca_key  = sensitive(data.aws_ssm_parameter.ca_private_key.value)
+
+  depends_on = [module.metallb]
 }
 
 # module "jenkins" {
@@ -33,10 +35,12 @@ module "cert_manager" {
 
 # k3s already has this baked in
 # do not deploy on k3s
-module "metrics_server" {
-  source   = "../modules/metrics-server"
-  is_cloud = false
-}
+# module "metrics_server" {
+#   source   = "../modules/metrics-server"
+#   is_cloud = false
+#
+#   depends_on = [module.metallb]
+# }
 
 # module "nfs_csi" {
 #   source = "../modules/nfs-csi"
@@ -76,6 +80,8 @@ module "metallb" {
   source = "../modules/metallb"
 }
 
-module "istio_gateway" {
-  source = "../modules/istio-gateway-api"
-}
+# module "istio_gateway" {
+#   source = "../modules/istio-gateway-api"
+#
+#   depends_on = [module.metallb]
+# }

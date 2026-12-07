@@ -26,7 +26,7 @@ resource "kubernetes_namespace_v1" "istio_gw_ns" {
 resource "helm_release" "istio_base" {
   chart             = var.base_chart_name
   create_namespace  = false
-  dependency_update = true
+  dependency_update = false
   name              = "${local.app_name}-base"
   namespace         = kubernetes_namespace_v1.istio_gw_ns.metadata[0].name
   repository        = var.app_repo
@@ -36,7 +36,7 @@ resource "helm_release" "istio_base" {
 resource "helm_release" "istiod" {
   chart             = var.istiod_chart_name
   create_namespace  = false
-  dependency_update = true
+  dependency_update = false
   name              = "${local.app_name}-istiod"
   namespace         = kubernetes_namespace_v1.istio_gw_ns.metadata[0].name
   repository        = var.app_repo
