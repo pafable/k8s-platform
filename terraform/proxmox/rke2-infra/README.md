@@ -45,6 +45,11 @@ firewall-cmd --reload
 
 Before proceeding to step #2 make sure to configure kube-vip config.yaml in Install kube-vip's step 2.
 
+Create directory for RKE2 config:
+```angular2html
+mkdir -p /etc/rancher/rke2
+```
+
 Create audit policy file at `/etc/rancher/rke2/audit-policy.yaml` with the following content:
 ```
 apiVersion: audit.k8s.io/v1
