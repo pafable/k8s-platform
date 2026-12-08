@@ -20,9 +20,9 @@ locals {
         enableGatewayAPI = true
       }
 
-      startupapicheck = {
-        enabled = false
-      }
+      # startupapicheck = {
+      #   enabled = false
+      # }
     })
   ]
 }
