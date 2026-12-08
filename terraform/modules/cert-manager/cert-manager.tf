@@ -19,6 +19,10 @@ locals {
       config = {
         enableGatewayAPI = true
       }
+
+      startupapicheck = {
+        enabled = false
+      }
     })
   ]
 }
@@ -41,4 +45,5 @@ resource "helm_release" "cert_manager" {
   repository        = local.repo
   values            = local.values
   version           = var.cert_manager_version
+  timeout           = 1000
 }

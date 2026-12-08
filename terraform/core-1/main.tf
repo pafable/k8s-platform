@@ -80,8 +80,8 @@ module "metallb" {
   source = "../modules/metallb"
 }
 
-# module "istio_gateway" {
-#   source = "../modules/istio-gateway-api"
-#
-#   depends_on = [module.metallb]
-# }
+module "istio_gateway" {
+  source = "../modules/istio-gateway-api"
+
+  depends_on = [module.metallb]
+}

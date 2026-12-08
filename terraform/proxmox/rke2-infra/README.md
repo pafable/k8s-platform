@@ -36,8 +36,8 @@ firewall-cmd --reload && firewall-cmd --list-all
 ```
 
 Add the following to the firewall to allow pods and services to communicate with each other. This is required for RKE2 to work properly with firewalld.
+
 ```
-firewall-cmd --permanent --add-port=6443/tcp #apiserver
 firewall-cmd --permanent --zone=trusted --add-source=10.42.0.0/16 #pods
 firewall-cmd --permanent --zone=trusted --add-source=10.43.0.0/16 #services
 firewall-cmd --reload
@@ -46,7 +46,7 @@ firewall-cmd --reload
 Before proceeding to step #2 make sure to configure kube-vip config.yaml in Install kube-vip's step 2.
 
 Create directory for RKE2 config:
-```angular2html
+```
 mkdir -p /etc/rancher/rke2
 ```
 
@@ -105,7 +105,7 @@ write-kubeconfig-mode: "0600"
 
 tls-san:
   - <IP_ADDRESS_OF_VIP>
-  - k8s.example.local
+  - rke2-cluster-01.home.pafable.com
 
 kube-apiserver-arg:
   - "tls-min-version=[VersionTLS12]"
