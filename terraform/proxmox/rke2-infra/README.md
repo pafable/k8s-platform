@@ -136,18 +136,74 @@ vim /etc/rancher/rke2/config.yaml
 ```
 config.yaml should look like this:
 ```
-server: https://<IP_ADDRESS_OF_VIP>:9345
+profile: "cis"
+protect-kernel-defaults: true
+selinux: true
+server: https://rke2-cluster-01.home.pafable.com:9345
+secrets-encryption: true
+secrets-encryption-provider: aescbc
 token: <control-plane-token>
+write-kubeconfig-mode: "0600"
+
 tls-san:
   - <IP_ADDRESS_OF_VIP>
-  - k8s.example.local
+  - rke2-cluster-01.home.pafable.com
+
+kube-apiserver-arg:
+  - "tls-min-version=VersionTLS12"
+  - "tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+  - "anonymous-auth=false"
+  - "authorization-mode=RBAC,Node"
+  - "audit-log-mode=blocking-strict"
+  - "audit-log-maxage=30"
+  - "audit-policy-file=/etc/rancher/rke2/audit-policy.yaml"
+
+kube-controller-manager-arg:
+  - "tls-min-version=VersionTLS12"
+  - "tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+  - "use-service-account-credentials=true"
+  - "bind-address=127.0.0.1"
+
+kube-scheduler-arg:
+  - "tls-min-version=VersionTLS12"
+  - "tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+
+kubelet-arg:
+  - "anonymous-auth=false"
+  - "authorization-mode=Webhook"
+  - "read-only-port=0"
+  - "streaming-connection-idle-timeout=5m"
+
+etcd-arg:
+  - "cipher-suites=[TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384]"
 ```
 
 3. Install RKE2 Server
 ```
-curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=server sh - \
-    && systemctl enable --now rke2-server.service \
-    && systemctl status rke2-server.service
+curl -sfL http://street.home.pafable.com/install_rke2.sh | INSTALL_RKE2_TYPE=server sh -
+```
+
+4. Copy rke2-cis-sysctl.conf
+You need it because protect-kernel-defaults: true, which the CIS profile turns on and the STIG requires, changes how the kubelet treats kernel settings.
+```
+cp -f /usr/share/rke2/rke2-cis-sysctl.conf /etc/sysctl.d/60-rke2-cis.conf
+```
+
+Restart systemd-sysctl to apply the new sysctl settings:
+```
+systemctl restart systemd-sysctl
+```
+
+5. Create ETCD USER
+```
+useradd -r -c "etcd user" -s /sbin/nologin -M etcd -U
+chown -R etcd:etcd /var/lib/rancher/rke2/server/db/etcd
+```
+
+6. Enable and start RKE2 server
+```
+systemctl enable --now rke2-server.service 
+systemctl status rke2-server.service
 ```
 
 ## Install kube-vip
@@ -232,11 +288,17 @@ ip addr show ens18
 firewall-cmd --permanent \
     --add-port=10250/tcp \
     --add-port=30000-32767/tcp
+
+firewall-cmd --permanent --zone=trusted --add-source=10.42.0.0/16 #pods
+firewall-cmd --permanent --zone=trusted --add-source=10.43.0.0/16 #services
     
 firewall-cmd --reload && firewall-cmd --list-all
 ```
 
 2. Added control plane token
+```
+mkdir -p /etc/rancher/rke2/
+```
 ```
 vim /etc/rancher/rke2/config.yaml
 ```
