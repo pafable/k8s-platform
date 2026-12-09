@@ -1,4 +1,5 @@
 profile: "cis"
+protect-kernel-defaults: true
 selinux: true
 secrets-encryption: true
 secrets-encryption-provider: aescbc

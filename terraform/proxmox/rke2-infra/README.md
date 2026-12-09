@@ -46,6 +46,7 @@ Configure RKE2 with VIP
 ```
 mkdir -p /etc/rancher/rke2/
 ```
+
 ```
 vim /etc/rancher/rke2/config.yaml
 ```
@@ -107,9 +108,9 @@ $CTR \
 
 Verify kube-vip Install
 ```
-kubectl get daemonset -n kube-system
-kubectl get pods -n kube-system -o wide | grep kube-vip
-kubectl logs -n kube-system \
+/var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml get daemonset -n kube-system
+/var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml get pods -n kube-system -o wide | grep kube-vip
+/var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml logs -n kube-system \
   -l name=kube-vip-ds \
   --tail=100
 ```
@@ -140,6 +141,11 @@ rules:
 You need it because protect-kernel-defaults: true, which the CIS profile turns on and the STIG requires, changes how the kubelet treats kernel settings.
 ```
 cp -f /usr/share/rke2/rke2-cis-sysctl.conf /etc/sysctl.d/60-rke2-cis.conf
+```
+
+Restart systemd-sysctl to apply the new sysctl settings:
+```
+systemctl restart systemd-sysctl
 ```
 
 5. Create ETCD USER
