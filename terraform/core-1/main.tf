@@ -57,11 +57,11 @@ module "cert_manager" {
 #   ]
 # }
 
-# module "envoy_gateway" {
-#   source = "../modules/envoy-gateway"
-#
-#   depends_on = [module.metallb]
-# }
+module "envoy_gateway" {
+  source = "../modules/envoy-gateway"
+
+  depends_on = [module.metallb]
+}
 
 # module "ghost_1" {
 #   source   = "../modules/ghost"
