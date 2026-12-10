@@ -84,21 +84,7 @@ useradd -r -c "etcd user" -s /sbin/nologin -M etcd -U
 ```
 
 6. Create audit policy file at `/etc/rancher/rke2/audit-policy.yaml` with the following content:
-```
-apiVersion: audit.k8s.io/v1
-kind: Policy
-metadata:
-  name: rke2-audit-policy
-rules:
-  - level: Metadata
-    resources:
-      - group: ""
-        resources: ["secrets"]
-  - level: RequestResponse
-    resources:
-      - group: ""
-        resources: ["*"]
-```
+[audit-policy.yaml](files/audit-policy.yaml)
 
 7. Start and enable RKE2-aserver
 ```
@@ -182,10 +168,12 @@ systemctl restart systemd-sysctl
 5. Create ETCD USER
 ```
 useradd -r -c "etcd user" -s /sbin/nologin -M etcd -U
-chown -R etcd:etcd /var/lib/rancher/rke2/server/db/etcd
 ```
 
-6. Enable and start RKE2 server
+6. Create audit policy file at `/etc/rancher/rke2/audit-policy.yaml` with the following content:
+[audit-policy.yaml](files/audit-policy.yaml)
+
+7. Enable and start RKE2 server
 ```
 systemctl enable --now rke2-server.service 
 systemctl status rke2-server.service
