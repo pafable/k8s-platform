@@ -26,10 +26,10 @@ module "argocd" {
 #   is_cloud = false
 # }
 
-module "kube_prom" {
-  source = "../modules/kube-prom"
-  domain = var.domain
-}
+# module "kube_prom" {
+#   source = "../modules/kube-prom"
+#   domain = var.domain
+# }
 
 # module "postgresql_db_01" {
 #   source       = "../modules/postgresql"
@@ -87,7 +87,7 @@ module "kube_prom" {
 #   domain   = "jellyfin.${var.domain}"
 # }
 
-module "podinfo" {
-  source   = "../modules/podinfo"
-  replicas = 3
-}
+# module "podinfo" {
+#   source   = "../modules/podinfo"
+#   replicas = 3
+# }

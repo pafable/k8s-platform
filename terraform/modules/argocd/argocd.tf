@@ -4,10 +4,11 @@ locals {
   helm_repo  = "https://argoproj.github.io/argo-helm"
 
   labels = {
-    app                            = local.app_name
-    "app.kubernetes.io/name"       = local.app_name
-    "app.kubernetes.io/managed-by" = "terraform"
-    "app.kubernetes.io/owner"      = var.owner
+    app                                  = local.app_name
+    "app.kubernetes.io/name"             = local.app_name
+    "app.kubernetes.io/managed-by"       = "terraform"
+    "app.kubernetes.io/owner"            = var.owner
+    "pod-security.kubernetes.io/enforce" = "baseline"
   }
 
   argo_domain         = "${local.app_name}.${var.domain}"
