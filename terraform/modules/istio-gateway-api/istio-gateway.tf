@@ -6,6 +6,16 @@ locals {
     "app.kubernetes.io/managed-by" = "terraform"
     "app.kubernetes.io/owner"      = var.owner
   }
+
+  values = [
+    yamlencode({
+      pilot = {
+        seccompProfile = {
+          type = "RuntimeDefault"
+        }
+      }
+    })
+  ]
 }
 
 resource "kubernetes_namespace_v1" "istio_gw_ns" {
@@ -32,5 +42,6 @@ resource "helm_release" "istiod" {
   name              = "${local.app_name}-istiod"
   namespace         = kubernetes_namespace_v1.istio_gw_ns.metadata[0].name
   repository        = var.app_repo
+  values            = local.values
   version           = var.istio_helm_chart_version
 }
