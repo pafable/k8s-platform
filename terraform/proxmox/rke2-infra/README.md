@@ -21,6 +21,7 @@ File location:
     | 2380        | TCP      | Control Plane | etcd peer port         |
     | 2381        | TCP      | Control Plane | etcd metrics port      |
     | 30000-32767 | TCP      | All Nodes     | NodePort port range    |
+    | 8472        | UDP      | All Nodes     | VXLAN overlay          | 
 
 ## First Control Plane Node Installation
 1. Open ports
