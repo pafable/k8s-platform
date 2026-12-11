@@ -4,8 +4,17 @@ locals {
   values = [
     yamlencode({
       crds = {
-        enabled = false
+        enabled = true
         keep    = false
+
+        envoyGateway = {
+          enabled = true
+        }
+
+        gatewayAPI = {
+          enabled = true
+          channel = "standard"
+        }
       }
     })
   ]
@@ -18,6 +27,7 @@ locals {
 }
 
 resource "helm_release" "envoy_gateway" {
+  atomic            = true
   chart             = var.gateway_chart_name
   create_namespace  = true
   dependency_update = true

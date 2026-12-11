@@ -29,6 +29,7 @@ resource "kubernetes_namespace_v1" "podinfo_ns" {
 }
 
 resource "helm_release" "podinfo" {
+  atomic            = true
   chart             = local.chart_name
   cleanup_on_fail   = true
   create_namespace  = false
