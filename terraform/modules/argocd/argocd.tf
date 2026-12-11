@@ -60,7 +60,7 @@ resource "kubernetes_namespace_v1" "argocd_ns" {
 }
 
 resource "helm_release" "argocd" {
-  atomic            = true
+  atomic            = false
   chart             = local.chart_name
   cleanup_on_fail   = true
   create_namespace  = false
