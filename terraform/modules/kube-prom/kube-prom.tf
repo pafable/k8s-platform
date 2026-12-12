@@ -16,6 +16,7 @@ resource "kubernetes_namespace_v1" "kube_prom_ns" {
 }
 
 resource "helm_release" "kube_prom_stack" {
+  atomic            = true
   chart             = var.app_name
   cleanup_on_fail   = true
   create_namespace  = false
