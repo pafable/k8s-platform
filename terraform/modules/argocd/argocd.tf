@@ -52,22 +52,22 @@ locals {
   ]
 }
 
-resource "kubernetes_namespace_v1" "argocd_ns" {
-  metadata {
-    name   = local.app_name
-    labels = local.labels
-  }
-}
+# resource "kubernetes_namespace_v1" "argocd_ns" {
+#   metadata {
+#     name   = local.app_name
+#     labels = local.labels
+#   }
+# }
 
 resource "helm_release" "argocd" {
   atomic            = false
   chart             = local.chart_name
   cleanup_on_fail   = true
-  create_namespace  = false
+  create_namespace  = true
   dependency_update = true
   force_update      = true
   name              = local.app_name
-  namespace         = kubernetes_namespace_v1.argocd_ns.metadata.0.name
+  namespace         = local.app_name
   repository        = local.helm_repo
   values            = local.values
   version           = var.argocd_version

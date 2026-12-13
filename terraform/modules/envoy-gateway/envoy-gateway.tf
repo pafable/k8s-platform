@@ -29,6 +29,7 @@ locals {
 resource "helm_release" "envoy_gateway" {
   atomic            = true
   chart             = var.gateway_chart_name
+  cleanup_on_fail   = true
   create_namespace  = true
   dependency_update = true
   name              = local.app_name

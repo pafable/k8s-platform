@@ -9,7 +9,7 @@ resource "kubernetes_manifest" "argo_cert" {
 
     metadata = {
       name      = "${local.app_name}-cert"
-      namespace = kubernetes_namespace_v1.argocd_ns.metadata.0.name # certs are bound to namespaces
+      namespace = local.app_name # certs are bound to namespaces
       labels    = local.labels
     }
 

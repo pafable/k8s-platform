@@ -9,6 +9,12 @@ locals {
 
   values = [
     yamlencode({
+      gateways = {
+        secommpProfile = {
+          type = "RuntimeDefault"
+        }
+      }
+
       pilot = {
         seccompProfile = {
           type = "RuntimeDefault"
@@ -36,7 +42,9 @@ resource "helm_release" "istio_base" {
 }
 
 resource "helm_release" "istiod" {
+  atomic            = true
   chart             = var.istiod_chart_name
+  cleanup_on_fail   = true
   create_namespace  = true
   dependency_update = true
   name              = "${local.app_name}-istiod"
