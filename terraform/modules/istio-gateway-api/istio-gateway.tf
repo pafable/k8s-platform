@@ -20,6 +20,12 @@ locals {
           type = "RuntimeDefault"
         }
       }
+
+      global = {
+        proxy = {
+          seccompProfile = "RuntimeDefault"
+        }
+      }
     })
   ]
 }
