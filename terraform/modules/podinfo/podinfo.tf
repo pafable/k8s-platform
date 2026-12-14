@@ -17,6 +17,24 @@ locals {
   values = [
     yamlencode({
       replicaCount = var.replicas
+
+      podSecurityContext = {
+        runAsNonRoot = true
+        runAsUser    = 10001
+        runAsGroup   = 10001
+        fsGroup      = 10001
+        seccompProfile = {
+          type = "RuntimeDefault"
+        }
+      }
+
+      securityContext = {
+        allowPrivilegeEscalation = false
+        readOnlyRootFilesystem   = true
+        capabilities = {
+          drop = ["ALL"]
+        }
+      }
     })
   ]
 }
@@ -29,6 +47,7 @@ resource "kubernetes_namespace_v1" "podinfo_ns" {
 }
 
 resource "helm_release" "podinfo" {
+  atomic            = true
   chart             = local.chart_name
   cleanup_on_fail   = true
   create_namespace  = false

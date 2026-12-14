@@ -6,6 +6,7 @@ variable "config_path" {
 variable "config_context" {
   description = "Kubernetes config context"
   type        = string
+  default     = "default"
 }
 
 variable "domain" {

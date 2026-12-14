@@ -1,7 +1,7 @@
 data "kubernetes_resources" "exposed_gateway_svcs" {
   api_version    = "v1"
   kind           = "Service"
-  namespace      = kubernetes_namespace_v1.argocd_ns.metadata.0.name
+  namespace      = local.app_name
   label_selector = "gateway.networking.k8s.io/gateway-name=argocd-gateway"
 
   depends_on = [kubernetes_manifest.argo_gateway]
