@@ -10,7 +10,7 @@ locals {
   values = [
     yamlencode({
       gateways = {
-        secommpProfile = {
+        seccompProfile = {
           type = "RuntimeDefault"
         }
       }
