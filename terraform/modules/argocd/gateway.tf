@@ -5,7 +5,7 @@ resource "kubernetes_manifest" "argo_gateway" {
 
     metadata = {
       name      = "${local.app_name}-gateway"
-      namespace = kubernetes_namespace_v1.argocd_ns.metadata.0.name
+      namespace = local.app_name
 
       labels = {
         app   = local.app_name
@@ -51,7 +51,7 @@ resource "kubernetes_manifest" "argo_gateway" {
             certificateRefs = [
               {
                 name      = kubernetes_manifest.argo_cert.manifest.spec.secretName
-                namespace = kubernetes_namespace_v1.argocd_ns.metadata.0.name
+                namespace = local.app_name
               }
             ]
           }
@@ -80,7 +80,7 @@ resource "kubernetes_manifest" "argo_http_route" {
 
     metadata = {
       name      = "${local.app_name}-http-route"
-      namespace = kubernetes_namespace_v1.argocd_ns.metadata.0.name
+      namespace = local.app_name
     }
 
     spec = {

@@ -22,7 +22,9 @@ resource "kubernetes_namespace_v1" "metal_lb_ns" {
 }
 
 resource "helm_release" "metal_lb" {
+  atomic           = true
   chart            = local.chart_name
+  cleanup_on_fail  = true
   create_namespace = false
   force_update     = true
   name             = local.app_name
