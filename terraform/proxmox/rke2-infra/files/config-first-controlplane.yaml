@@ -1,3 +1,4 @@
+ingress-controller: none
 profile: "cis"
 protect-kernel-defaults: true
 selinux: true
