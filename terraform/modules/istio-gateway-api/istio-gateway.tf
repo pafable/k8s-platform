@@ -24,12 +24,12 @@ locals {
   ]
 }
 
-# resource "kubernetes_namespace_v1" "istio_gw_ns" {
-#   metadata {
-#     name   = "${local.app_name}-system"
-#     labels = local.labels
-#   }
-# }
+resource "kubernetes_namespace_v1" "istio_gw_ns" {
+  metadata {
+    name   = "${local.app_name}-system"
+    labels = local.labels
+  }
+}
 
 resource "helm_release" "istio_base" {
   atomic            = true
@@ -37,7 +37,7 @@ resource "helm_release" "istio_base" {
   create_namespace  = true
   dependency_update = true
   name              = "${local.app_name}-base"
-  namespace         = "${local.app_name}-system"
+  namespace         = kubernetes_namespace_v1.istio_gw_ns.metadata[0].name
   repository        = var.app_repo
   version           = var.istio_helm_chart_version
 }
@@ -49,7 +49,7 @@ resource "helm_release" "istiod" {
   create_namespace  = true
   dependency_update = true
   name              = "${local.app_name}-istiod"
-  namespace         = "${local.app_name}-system"
+  namespace         = kubernetes_namespace_v1.istio_gw_ns.metadata[0].name
   repository        = var.app_repo
   values            = local.values
   version           = var.istio_helm_chart_version
