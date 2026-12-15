@@ -9,6 +9,7 @@ locals {
 
   values = [
     yamlencode({
+      # These are needed to allow gateways to be created in each namespace.
       gateways = {
         seccompProfile = {
           type = "RuntimeDefault"
