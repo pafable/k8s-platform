@@ -12,7 +12,7 @@ locals {
 
   longhorn_domain         = "${local.app_name}.${var.domain}"
   longhorn_server_service = local.app_name
-  longhorn_server_port    = 9898
+  longhorn_server_port    = 9500
 
   values = [
     yamlencode({})
