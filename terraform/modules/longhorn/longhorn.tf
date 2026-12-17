@@ -4,10 +4,11 @@ locals {
   helm_repo  = "https://charts.longhorn.io"
 
   labels = {
-    app                            = local.app_name
-    "app.kubernetes.io/name"       = local.app_name
-    "app.kubernetes.io/managed-by" = "terraform"
-    "app.kubernetes.io/owner"      = var.owner
+    app                                  = local.app_name
+    "app.kubernetes.io/name"             = local.app_name
+    "app.kubernetes.io/managed-by"       = "terraform"
+    "app.kubernetes.io/owner"            = var.owner
+    "pod-security.kubernetes.io/enforce" = "privileged"
   }
 
   longhorn_domain         = "${local.app_name}.${var.domain}"
