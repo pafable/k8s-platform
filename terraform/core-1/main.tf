@@ -85,3 +85,7 @@ module "istio_gateway" {
 
   depends_on = [module.metallb]
 }
+
+module "longhorn" {
+  source = "../modules/longhorn"
+}
