@@ -1,6 +1,12 @@
 # Longhorn
 
 ## Install
+Open these ports on all nodes
+```
+firewall-cmd --permanent --add-port=9500-9505/tcp --add-port=8500-8504/tcp --add-port=9808/tcp
+
+firewall-cmd --reload
+```
 ```
 kubectl create namespace longhorn-system
 
