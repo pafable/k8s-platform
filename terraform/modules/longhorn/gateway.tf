@@ -100,8 +100,8 @@ resource "kubernetes_manifest" "longhorn_http_route" {
         {
           backendRefs = [
             {
-              name = local.longhorn_server_service
-              port = local.longhorn_server_port
+              name = local.longhorn_ui_service
+              port = local.longhorn_ui_port
             }
           ]
         },

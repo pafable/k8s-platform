@@ -9,11 +9,13 @@ locals {
     "app.kubernetes.io/managed-by"       = "terraform"
     "app.kubernetes.io/owner"            = var.owner
     "pod-security.kubernetes.io/enforce" = "privileged"
+    "pod-security.kubernetes.io/audit"   = "privileged"
+    "pod-security.kubernetes.io/warn"    = "privileged"
   }
 
-  longhorn_domain         = "${local.app_name}.${var.domain}"
-  longhorn_server_service = local.app_name
-  longhorn_server_port    = 9500
+  longhorn_domain     = "${local.app_name}.${var.domain}"
+  longhorn_ui_service = "${local.app_name}-frontend"
+  longhorn_ui_port    = 8000
 
   values = [
     yamlencode({})
