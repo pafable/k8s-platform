@@ -87,7 +87,7 @@ module "kube_prom" {
 #   domain   = "jellyfin.${var.domain}"
 # }
 
-module "podinfo" {
-  source   = "../modules/podinfo"
-  replicas = 3
-}
+# module "podinfo" {
+#   source   = "../modules/podinfo"
+#   replicas = 3
+# }
