@@ -47,7 +47,7 @@ resource "helm_release" "istiod" {
   atomic            = true
   chart             = var.istiod_chart_name
   cleanup_on_fail   = true
-  create_namespace  = true
+  create_namespace  = false
   dependency_update = true
   name              = "${local.app_name}-istiod"
   namespace         = kubernetes_namespace_v1.istio_gw_ns.metadata[0].name
