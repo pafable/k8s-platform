@@ -33,3 +33,9 @@ variable "owner" {
   type        = string
   default     = "devops"
 }
+
+variable "timeout" {
+  description = "Timeout for helm chart"
+  type        = number
+  default     = 600
+}

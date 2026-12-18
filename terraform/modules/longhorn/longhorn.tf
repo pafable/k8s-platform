@@ -18,7 +18,12 @@ locals {
   longhorn_ui_port    = 8000
 
   values = [
-    yamlencode({})
+    yamlencode({
+      crds = {
+        install = true
+        keep    = false
+      }
+    })
   ]
 }
 
@@ -41,4 +46,5 @@ resource "helm_release" "longhorn" {
   repository        = local.helm_repo
   values            = local.values
   version           = var.chart_version
+  timeout           = var.timeout
 }

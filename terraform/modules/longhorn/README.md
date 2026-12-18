@@ -35,3 +35,17 @@ kubectl -n longhorn-system patch settings.longhorn.io/deleting-confirmation-flag
 ```
 helm uninstall longhorn -n longhorn-system --no-hooks
 ```
+
+Delete leftover webhooks
+```
+kubectl  delete validatingwebhookconfiguration longhorn-webhook-validator
+```
+
+Strip finalizers from the remaining Longhorn resources
+```
+for crd in $(kubectl get crd -o name | grep longhorn.io); do
+  for res in $(kubectl -n longhorn-system get "${crd#*/}" -o name 2>/dev/null); do
+    kubectl -n longhorn-system patch "$res" --type=merge -p '{"metadata":{"finalizers":null}}'
+  done
+done
+```
