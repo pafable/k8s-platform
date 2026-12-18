@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: podinfo
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # 1. podinfo from its Helm repo
+    - repoURL: https://stefanprodan.github.io/podinfo
+      chart: podinfo
+      targetRevision: 6.5.4        # pin; check `helm search repo podinfo --versions` for newer
+      helm:
+        releaseName: podinfo
+        valuesObject:
+          replicaCount: 2
+    # 2. Gateway + HTTPRoute manifests from your Git repo
+    - repoURL: https://github.com/my-org/gitops.git
+      targetRevision: main
+      path: podinfo/gateway
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: podinfo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
