@@ -35,7 +35,7 @@ resource "kubernetes_namespace_v1" "istio_gw_ns" {
 resource "helm_release" "istio_base" {
   atomic            = true
   chart             = var.base_chart_name
-  create_namespace  = true
+  create_namespace  = false
   dependency_update = true
   name              = "${local.app_name}-base"
   namespace         = kubernetes_namespace_v1.istio_gw_ns.metadata[0].name
