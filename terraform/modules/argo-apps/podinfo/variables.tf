@@ -13,7 +13,7 @@ variable "chart_version" {
 variable "helm_repo" {
   description = "Helm repo"
   type        = string
-  default     = "ghcr.io/stefanprodan/charts"
+  default     = "oci://ghcr.io/stefanprodan/charts"
 }
 
 variable "replicas" {
