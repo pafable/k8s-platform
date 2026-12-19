@@ -24,7 +24,7 @@ resource "kubernetes_manifest" "podinfo" {
 
     metadata = {
       name      = local.app_name
-      namespace = kubernetes_namespace_v1.podinfo_ns.metadata[0].name
+      namespace = "argocd"
       labels    = local.labels
     }
 
@@ -39,6 +39,23 @@ resource "kubernetes_manifest" "podinfo" {
             relaseName = local.app_name
             valuesObject = {
               replicaCount = var.replicas
+              podSecurityContext = {
+                runAsNonRoot = true
+                runAsUser    = 10001
+                runAsGroup   = 10001
+                fsGroup      = 10001
+                seccompProfile = {
+                  type = "RuntimeDefault"
+                }
+              }
+
+              securityContext = {
+                allowPrivilegeEscalation = false
+                readOnlyRootFilesystem   = true
+                capabilities = {
+                  drop = ["ALL"]
+                }
+              }
             }
           }
         }
