@@ -24,7 +24,7 @@ resource "kubernetes_manifest" "podinfo" {
 
     metadata = {
       name      = local.app_name
-      namespace = "argocd"
+      namespace = "argocd" # argo-cd namespace
       labels    = local.labels
     }
 
@@ -36,7 +36,7 @@ resource "kubernetes_manifest" "podinfo" {
           chart          = local.app_name
           targetRevision = var.chart_version
           helm = {
-            relaseName = local.app_name
+            releaseName = local.app_name
             valuesObject = {
               replicaCount = var.replicas
               podSecurityContext = {
