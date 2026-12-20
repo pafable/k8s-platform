@@ -5,9 +5,21 @@ variable "owner" {
 }
 
 variable "chart_version" {
-  description = "podinfo helm version"
+  description = "Podinfo helm version"
   type        = string
   default     = "6.17.0"
+}
+
+variable "components_repo" {
+  description = "Components repo"
+  type = string
+  default = "https://github.com/pafable/k8s-platform"
+}
+
+variable "components_path" {
+  description = "Components path"
+  type = string
+  default = "argocd/components/podinfo"
 }
 
 variable "helm_repo" {

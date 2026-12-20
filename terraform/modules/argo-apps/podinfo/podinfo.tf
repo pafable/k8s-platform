@@ -39,6 +39,7 @@ resource "kubernetes_manifest" "podinfo" {
             releaseName = local.app_name
             valuesObject = {
               replicaCount = var.replicas
+
               podSecurityContext = {
                 runAsNonRoot = true
                 runAsUser    = 10001
@@ -58,6 +59,11 @@ resource "kubernetes_manifest" "podinfo" {
               }
             }
           }
+        },
+        {
+          repoURL        = var.components_repo
+          path           = var.components_path
+          targetRevision = "loki"
         }
       ]
 
