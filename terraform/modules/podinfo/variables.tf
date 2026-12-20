@@ -37,5 +37,5 @@ variable "owner" {
 variable "replicas" {
   description = "Number of replicas for the podinfo deployment"
   type        = number
-  default     = 3
+  default     = 1
 }

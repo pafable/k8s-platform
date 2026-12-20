@@ -31,5 +31,5 @@ variable "helm_repo" {
 variable "replicas" {
   description = "Number of replicas for the podinfo deployment"
   type        = number
-  default     = 1
+  default     = 3
 }
