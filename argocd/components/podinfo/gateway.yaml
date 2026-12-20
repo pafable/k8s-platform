@@ -1,34 +1,65 @@
 apiVersion: gateway.networking.k8s.io/v1
-kind: "Gateway"
+kind: Gateway
 metadata:
-  name: "podinfo-gateway"
-  namespace: "podinfo"
+  name: podinfo-gateway
+  namespace: podinfo
   labels:
-    app: "podinfo"
-    "app.kubernetes.io/name": "podinfo"
-    "app.kubernetes.io/managed-by": "terraform"
-    "app.kubernetes.io/owner": "devops"
+    app: podinfo
+    "app.kubernetes.io/name": podinfo
+    "app.kubernetes.io/managed-by": terraform
+    "app.kubernetes.io/owner": devops
 spec:
-  gatewayClassName: "door-istio"
+  gatewayClassName: door-istio
   infrastructure:
     labels:
-      app: "podinfo"
+      app: podinfo
   listeners:
-    - name: "http"
+    - name: http
       port: 80
-      protocol: "HTTP"
+      protocol: HTTP
       allowedRoutes:
         namespaces:
-          from: "Same"
-    - name: "https"
-      hostname: "podinfo.home.pafable.com"
-      protocol: "HTTPS"
+          from: Same
+    - name: https
+      hostname: podinfo.home.pafable.com
+      protocol: HTTPS
       port: 443
       allowedRoutes:
         namespaces:
-          from: "Same"
+          from: Same
       tls:
-        mode: "Terminate"
+        mode: Terminate
         certificateRefs:
-          - name: "podinfo-cert"
-            namespace: "podinfo"
+          - name: podinfo-cert
+            namespace: podinfo
+
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: podinfo-http-route
+  namespace: podinfo
+spec:
+  parentRefs:
+    - kind: Gateway
+      name: podinfo-gateway
+      sectionName: http
+    - kind: Gateway
+      name: podinfo-gateway
+      sectionName: https
+  hostnames:
+    - podinfo.home.pafable.com
+
+  rules:
+    - backendRefs:
+        - name: podinfo
+          port: 9898
+    - matches:
+        - path:
+            type: PathPrefix
+            value: "/"
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301
