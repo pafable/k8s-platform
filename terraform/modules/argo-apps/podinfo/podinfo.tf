@@ -4,8 +4,8 @@ locals {
   labels = {
     app                             = local.app_name
     "app.kubernetes.io/name"        = local.app_name
-    "app.kubernetes.io/managed-by"  = "terraform"
-    "app.kubernetes.io/deployed-by" = "argo"
+    "app.kubernetes.io/managed-by"  = "argo"
+    "app.kubernetes.io/deployed-by" = "terraform"
     "app.kubernetes.io/owner"       = var.owner
   }
 }
@@ -66,7 +66,19 @@ resource "kubernetes_manifest" "podinfo" {
           targetRevision = "loki"
           helm = {
             releaseName = "${local.app_name}-components"
-            valueFiles  = ["values/${local.app_name}-values.yaml"]
+            values = yamlencode({
+              app = {
+                deployedBy = lookup(local.labels, "app.kubernetes.io/deployed-by", "unknown")
+                domain     = "${local.app_name}.${var.domain}"
+                managedBy  = lookup(local.labels, "app.kubernetes.io/managed-by", "unknown")
+                name       = local.app_name
+                namespace  = kubernetes_namespace_v1.podinfo_ns.metadata[0].name
+                org        = var.owner
+                ou         = var.owner
+                owner      = var.owner
+                port       = 9898
+              }
+            })
           }
         }
       ]

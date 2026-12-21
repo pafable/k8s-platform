@@ -22,6 +22,12 @@ variable "components_path" {
   default     = "charts/certs-and-gateway"
 }
 
+variable "domain" {
+  description = "App domain"
+  type        = string
+  default     = "home.pafable.com"
+}
+
 variable "helm_repo" {
   description = "Helm repo"
   type        = string
