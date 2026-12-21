@@ -101,4 +101,8 @@ resource "kubernetes_manifest" "podinfo" {
       }
     }
   }
+
+  depends_on = [
+    kubernetes_namespace_v1.podinfo_ns
+  ]
 }
