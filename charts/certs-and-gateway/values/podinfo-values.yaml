@@ -1,0 +1,13 @@
+app:
+  deployedBy: terraform
+  domain: podinfo.home.pafable.com
+  managedBy: argo
+  name: podinfo
+  namespace: podinfo
+  org: devops
+  ou: devops
+  owner: devops
+  port: 9898
+
+clusterIssuer: self-signed-ca-cluster-issuer
+gatewayClass: door-istio

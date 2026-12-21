@@ -12,14 +12,14 @@ variable "chart_version" {
 
 variable "components_repo" {
   description = "Components repo"
-  type = string
-  default = "https://github.com/pafable/k8s-platform"
+  type        = string
+  default     = "https://github.com/pafable/k8s-platform"
 }
 
 variable "components_path" {
   description = "Components path"
-  type = string
-  default = "argocd/components/podinfo"
+  type        = string
+  default     = "charts/certs-and-gateway"
 }
 
 variable "helm_repo" {
@@ -31,5 +31,5 @@ variable "helm_repo" {
 variable "replicas" {
   description = "Number of replicas for the podinfo deployment"
   type        = number
-  default     = 3
+  default     = 1
 }

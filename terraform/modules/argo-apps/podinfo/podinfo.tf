@@ -62,8 +62,13 @@ resource "kubernetes_manifest" "podinfo" {
         },
         {
           repoURL        = var.components_repo
+          chart          = local.app_name
           path           = var.components_path
           targetRevision = "loki"
+          helm = {
+            releaseName = "${local.app_name}-components"
+            valueFiles  = ["${var.components_path}/values/${local.app_name}-values.yaml"]
+          }
         }
       ]
 
