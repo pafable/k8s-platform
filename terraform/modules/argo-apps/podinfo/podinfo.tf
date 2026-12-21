@@ -66,7 +66,7 @@ resource "kubernetes_manifest" "podinfo" {
           targetRevision = "loki"
           helm = {
             releaseName = "${local.app_name}-components"
-            valueFiles  = ["${var.components_path}/values/${local.app_name}-values.yaml"]
+            valueFiles  = ["values/${local.app_name}-values.yaml"]
           }
         }
       ]

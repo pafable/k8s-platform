@@ -21,7 +21,7 @@ spec:
     algorithm: ECDSA
     encoding: PKCS1
     size: 256
-  secretName: {{ .Values.app.domain }}-tls
+  secretName: {{ .Values.app.name }}-tls
   subject:
     organizations:
       - {{ .Values.app.org }}
