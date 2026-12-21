@@ -37,7 +37,7 @@ resource "kubernetes_manifest" "podinfo" {
           targetRevision = var.chart_version
           helm = {
             releaseName = local.app_name
-            valuesObject = {
+            values = yamlencode({
               replicaCount = var.replicas
 
               podSecurityContext = {
@@ -57,7 +57,7 @@ resource "kubernetes_manifest" "podinfo" {
                   drop = ["ALL"]
                 }
               }
-            }
+            })
           }
         },
         {
