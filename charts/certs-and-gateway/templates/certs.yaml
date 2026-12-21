@@ -11,7 +11,8 @@ metadata:
     "app.kubernetes.io/owner": {{ .Values.app.owner }}
 spec:
   commonName: {{ .Values.app.domain }}
-  dnsNames: [{{ .Values.app.domain }}]
+  dnsNames:
+    - {{ .Values.app.domain }}
   isCA: true
   issuerRef:
     name: {{ .Values.clusterIssuer }}
