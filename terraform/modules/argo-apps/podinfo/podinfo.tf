@@ -78,6 +78,9 @@ resource "kubernetes_manifest" "podinfo" {
                 owner      = var.owner
                 port       = 9898
               }
+
+              clusterIssuer = "self-signed-ca-cluster-issuer"
+              gatewayClass  = "door-istio"
             })
           }
         }
