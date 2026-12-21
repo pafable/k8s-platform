@@ -1,5 +1,10 @@
 # Longhorn
 
+## Prerequistes
+All nodes need these:
+    - open-iscsi
+    - nfs-utils
+
 ## Install
 Open these ports on all nodes
 ```
