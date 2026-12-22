@@ -1,9 +1,16 @@
 # Longhorn
 
 ## Prerequistes
-All nodes need these:
+All nodes need these installed:
     - open-iscsi
     - nfs-utils
+
+Load kernel modules
+```
+modprobe iscsi_tcp
+modprobe dm_crypt
+modprobe nfs
+```
 
 ## Install
 Open these ports on all nodes
