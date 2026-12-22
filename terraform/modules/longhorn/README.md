@@ -26,7 +26,7 @@ kubectl label namespace longhorn-system \
 ```
 
 ```
-helm install longhorn longhorn/longhorn --namespace longhorn-system --version 1.13.1
+helm install longhorn longhorn/longhorn --namespace longhorn-system --version 1.13.1 --wait --timeout 10m
 ```
 
 ## Uninstall
@@ -43,14 +43,16 @@ helm uninstall longhorn -n longhorn-system --no-hooks
 
 Delete leftover webhooks
 ```
-kubectl  delete validatingwebhookconfiguration longhorn-webhook-validator
+kubectl delete validatingwebhookconfiguration longhorn-webhook-validator --ignore-not-found
+kubectl delete mutatingwebhookconfiguration longhorn-webhook-mutator --ignore-not-found
 ```
 
 Strip finalizers from the remaining Longhorn resources
 ```
 for crd in $(kubectl get crd -o name | grep longhorn.io); do
-  for res in $(kubectl -n longhorn-system get "${crd#*/}" -o name 2>/dev/null); do
-    kubectl -n longhorn-system patch "$res" --type=merge -p '{"metadata":{"finalizers":null}}'
+  res=${crd#*/}
+  for obj in $(kubectl -n longhorn-system get "$res" -o name); do
+    kubectl -n longhorn-system patch "$obj" --type=merge -p '{"metadata":{"finalizers":null}}'
   done
 done
 ```
