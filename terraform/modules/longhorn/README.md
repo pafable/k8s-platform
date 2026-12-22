@@ -10,6 +10,7 @@ Load kernel modules
 modprobe iscsi_tcp
 modprobe dm_crypt
 modprobe nfs
+modprobe nf_conntrack
 ```
 
 ## Install
