@@ -1,7 +1,5 @@
 locals {
-  app_name   = "loki"
-  chart_name = local.app_name
-  helm_repo  = "oci://ghcr.io/stefanprodan/charts"
+  app_name = var.chart_name
 
   labels = {
     app                            = local.app_name
@@ -12,31 +10,7 @@ locals {
 
   loki_domain         = "${local.app_name}.${var.domain}"
   loki_server_service = local.app_name
-  loki_server_port    = 9898
-
-  values = [
-    yamlencode({
-      replicaCount = var.replicas
-
-      podSecurityContext = {
-        runAsNonRoot = true
-        runAsUser    = 10001
-        runAsGroup   = 10001
-        fsGroup      = 10001
-        seccompProfile = {
-          type = "RuntimeDefault"
-        }
-      }
-
-      securityContext = {
-        allowPrivilegeEscalation = false
-        readOnlyRootFilesystem   = true
-        capabilities = {
-          drop = ["ALL"]
-        }
-      }
-    })
-  ]
+  loki_server_port    = 3100
 }
 
 resource "kubernetes_namespace_v1" "loki_ns" {
@@ -48,14 +22,14 @@ resource "kubernetes_namespace_v1" "loki_ns" {
 
 resource "helm_release" "loki" {
   atomic            = true
-  chart             = local.chart_name
+  chart             = var.chart_name
   cleanup_on_fail   = true
   create_namespace  = false
   dependency_update = true
   force_update      = true
   name              = local.app_name
   namespace         = kubernetes_namespace_v1.loki_ns.metadata.0.name
-  repository        = local.helm_repo
+  repository        = var.helm_repo
   values            = local.values
   version           = var.chart_version
 }

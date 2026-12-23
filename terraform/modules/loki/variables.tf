@@ -1,13 +1,19 @@
 variable "chart_version" {
   description = "loki helm version"
   type        = string
-  default     = "6.17.0"
+  default     = "22.6.0"
 }
 
 variable "app_repo" {
   description = "loki app repo"
   type        = string
   default     = "https://github.com/pafable/k8s-platform.git"
+}
+
+variable "chart_name" {
+  description = "Name of the loki chart"
+  type        = string
+  default     = "loki"
 }
 
 variable "domain" {
@@ -22,6 +28,12 @@ variable "gateway_class_name" {
   default     = "door-istio"
 }
 
+variable "helm_repo" {
+  description = "Helm repository for the loki chart"
+  type        = string
+  default     = "https://grafana-community.github.io/helm-charts"
+}
+
 variable "ou" {
   description = "The organizational unit"
   type        = string
@@ -34,8 +46,8 @@ variable "owner" {
   default     = "devops"
 }
 
-variable "replicas" {
-  description = "Number of replicas for the loki deployment"
-  type        = number
-  default     = 1
+variable "storage_class" {
+  description = "Storage class for the loki deployment"
+  type        = string
+  default     = "longhorn"
 }

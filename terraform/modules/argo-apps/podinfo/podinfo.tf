@@ -35,8 +35,10 @@ resource "kubernetes_manifest" "podinfo" {
           repoURL        = var.helm_repo
           chart          = local.app_name
           targetRevision = var.chart_version
+
           helm = {
             releaseName = local.app_name
+
             values = yamlencode({
               replicaCount = var.replicas
 
@@ -64,8 +66,10 @@ resource "kubernetes_manifest" "podinfo" {
           repoURL        = var.components_repo
           path           = var.components_path
           targetRevision = "loki"
+
           helm = {
             releaseName = "${local.app_name}-components"
+
             values = yamlencode({
               app = {
                 deployedBy = lookup(local.labels, "app.kubernetes.io/deployed-by", "unknown")

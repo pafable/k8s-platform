@@ -91,3 +91,7 @@ module "kube_prom" {
 #   source   = "../modules/podinfo"
 #   replicas = 3
 # }
+
+# module "loki" {
+#   source = "../modules/loki"
+# }
