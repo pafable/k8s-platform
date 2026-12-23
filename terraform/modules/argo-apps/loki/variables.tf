@@ -58,6 +58,12 @@ variable "http_port" {
   default     = 3100
 }
 
+variable "namespace" {
+  description = "kubernetes namespace"
+  type = string
+  default = null
+}
+
 variable "project" {
   description = "Argo project"
   type        = string

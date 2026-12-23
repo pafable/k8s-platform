@@ -12,7 +12,7 @@ locals {
 
 resource "kubernetes_namespace_v1" "loki_ns" {
   metadata {
-    name   = local.app_name
+    name   = try(var.namespace, local.app_name)
     labels = local.labels
   }
 }
