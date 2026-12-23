@@ -69,3 +69,9 @@ variable "replicas" {
   type        = number
   default     = 1
 }
+
+variable "storage_class" {
+  description = "Storage class"
+  type        = string
+  default     = "longhorn"
+}

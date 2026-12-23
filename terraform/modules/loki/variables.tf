@@ -45,9 +45,3 @@ variable "owner" {
   type        = string
   default     = "devops"
 }
-
-variable "storage_class" {
-  description = "Storage class for the loki deployment"
-  type        = string
-  default     = "longhorn"
-}

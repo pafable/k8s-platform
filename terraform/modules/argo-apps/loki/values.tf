@@ -1,15 +1,12 @@
 locals {
-  loki_values = {
+  loki_values = yamlencode({
     deploymentMode = "Monolithic"
 
     loki = {
       auth_enabled = false
+
       commonConfig = {
         replication_factor = var.replicas
-      }
-
-      storage = {
-        type = "filesystem"
       }
 
       schemaConfig = {
@@ -27,42 +24,46 @@ locals {
         ]
       }
 
-      singleBinary = {
-        enabled  = true
-        replicas = 1
-
-        persistence = {
-          size = "10Gi"
-        }
-      }
-
-      gateway = {
-        enabled = false
-      }
-
-      backend = {
-        replicas = 0
-      }
-
-      read = {
-        replicas = 0
-      }
-
-      write = {
-        replicas = 0
-      }
-
-      chunksCache = {
-        enabled = false
-      }
-
-      resultsCache = {
-        enabled = false
+      storage = {
+        type = "filesystem"
       }
     }
-  }
 
-  components_values = {
+    backend = {
+      replicas = 0
+    }
+
+    chunksCache = {
+      enabled = false
+    }
+
+    gateway = {
+      enabled = false
+    }
+
+    read = {
+      replicas = 0
+    }
+
+    resultsCache = {
+      enabled = false
+    }
+
+    singleBinary = {
+      replicas = 1
+
+      persistence = {
+        enabled = true
+        size    = "15Gi"
+      }
+    }
+
+    write = {
+      replicas = 0
+    }
+  })
+
+  components_values = yamlencode({
     app = {
       deployedBy = lookup(local.labels, "app.kubernetes.io/deployed-by", "unknown")
       domain     = "${local.app_name}.${var.domain}"
@@ -77,5 +78,5 @@ locals {
 
     clusterIssuer = var.cluster_issuer
     gatewayClass  = var.gateway_class
-  }
+  })
 }

@@ -38,7 +38,7 @@ resource "kubernetes_manifest" "loki" {
 
           helm = {
             releaseName = local.app_name
-            values      = yamlencode(local.loki_values)
+            values      = local.loki_values
           }
         },
         {
@@ -48,7 +48,7 @@ resource "kubernetes_manifest" "loki" {
 
           helm = {
             releaseName = "${local.app_name}-components"
-            values      = yamlencode(local.components_values)
+            values      = local.components_values
           }
         }
       ]

@@ -4,5 +4,6 @@ module "podinfo" {
 }
 
 module "loki" {
-  source = "../modules/argo-apps/loki"
+  source  = "../modules/argo-apps/loki"
+  project = "default"
 }
