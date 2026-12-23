@@ -1,5 +1,5 @@
 variable "chart_version" {
-  description = "loki helm version"
+  description = "loki helm chart version"
   type        = string
   default     = "22.6.0"
 }
