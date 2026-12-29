@@ -9,6 +9,7 @@ locals {
 
   values = [
     yamlencode({
+      # These are needed to allow gateways to be created in each namespace.
       gateways = {
         seccompProfile = {
           type = "RuntimeDefault"
@@ -34,7 +35,7 @@ resource "kubernetes_namespace_v1" "istio_gw_ns" {
 resource "helm_release" "istio_base" {
   atomic            = true
   chart             = var.base_chart_name
-  create_namespace  = true
+  create_namespace  = false
   dependency_update = true
   name              = "${local.app_name}-base"
   namespace         = kubernetes_namespace_v1.istio_gw_ns.metadata[0].name
@@ -46,7 +47,7 @@ resource "helm_release" "istiod" {
   atomic            = true
   chart             = var.istiod_chart_name
   cleanup_on_fail   = true
-  create_namespace  = true
+  create_namespace  = false
   dependency_update = true
   name              = "${local.app_name}-istiod"
   namespace         = kubernetes_namespace_v1.istio_gw_ns.metadata[0].name

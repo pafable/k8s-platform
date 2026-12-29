@@ -1,0 +1,25 @@
+apiVersion: "cert-manager.io/v1"
+kind: "Certificate"
+metadata:
+  name: "podinfo-cert"
+  namespace: "podinfo"
+  labels:
+    app: "podinfo"
+    "app.kubernetes.io/name": "podinfo"
+    "app.kubernetes.io/managed-by": "terraform"
+    "app.kubernetes.io/owner": "devops"
+spec:
+  commonName: "podinfo.home.pafable.com"
+  dnsNames: ["podinfo.home.pafable.com"]
+  isCA: true
+  issuerRef:
+    name: "self-signed-ca-cluster-issuer"
+    kind: "ClusterIssuer"
+  privateKey:
+    algorithm: "ECDSA"
+    encoding: "PKCS1"
+    size: 256
+  secretName: "podinfo-tls"
+  subject:
+    organizations: ["devops"]
+    organizationalUnits: ["devops"]
